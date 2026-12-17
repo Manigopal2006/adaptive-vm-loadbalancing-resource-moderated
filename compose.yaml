@@ -1,0 +1,23 @@
+services:
+  vm-sim:
+    build: .
+    image: vm-loadbalancing-sim:local
+    container_name: vm-loadbalancing-sim
+    stdin_open: true
+    tty: true
+    init: true
+    cpus: 2.0
+    mem_limit: 1g
+    pids_limit: 64
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    volumes:
+      - vm-sim-artifacts:/var/lib/vm-sim/artifacts
+
+volumes:
+  vm-sim-artifacts:
